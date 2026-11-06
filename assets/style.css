@@ -514,3 +514,24 @@ main:focus { outline: none; }
 .wa-float:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--green); }
 @media (max-width: 600px) { .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; } }
 @media print { .wa-float, .skip-link { display: none; } }
+
+/* Christmas at your office card (main.js shows it 15 Nov to 25 Dec) */
+.xmas { position: fixed; left: 20px; bottom: 20px; z-index: 95; width: min(380px, calc(100vw - 32px)); padding: 30px 26px 22px; background: var(--white); color: var(--black); border: 2px solid var(--black); box-shadow: 8px 8px 0 var(--green); transform: translateY(calc(100% + 40px)); transition: transform .5s cubic-bezier(.3,1.4,.5,1); }
+.xmas.in { transform: none; }
+.xmas .eyebrow { margin: 0 0 8px; }
+.xmas h2 { font-size: clamp(1.7rem, 5vw, 2.1rem); margin: 0 0 10px; line-height: 1.05; }
+.xmas p { margin: 0 0 18px; font-size: .95rem; }
+.xmas-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.xmas .btn--solid { background: var(--black); color: var(--white); border-color: var(--black); }
+.xmas-more { color: var(--black); font-weight: 600; text-underline-offset: 4px; }
+.xmas-close { position: absolute; top: 6px; right: 10px; background: none; border: 0; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--black); }
+.xmas-lights { position: absolute; top: -8px; left: 22px; display: flex; gap: 14px; }
+.xmas-lights i { width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; border: 2px solid var(--black); background: var(--yellow); animation: twinkle 1.6s infinite alternate; }
+.xmas-lights i:nth-child(5n+2) { background: var(--pink); animation-delay: .3s; }
+.xmas-lights i:nth-child(5n+3) { background: var(--green); animation-delay: .6s; }
+.xmas-lights i:nth-child(5n+4) { background: var(--blue); animation-delay: .9s; }
+.xmas-lights i:nth-child(5n+5) { background: var(--orange); animation-delay: 1.2s; }
+@keyframes twinkle { to { opacity: .35; } }
+@media (max-width: 600px) { .xmas { left: 16px; bottom: 84px; padding: 26px 20px 18px; } .xmas p:not(.eyebrow) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .xmas { transition: none; } .xmas-lights i { animation: none; } }
+@media print { .xmas { display: none; } }

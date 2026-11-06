@@ -303,3 +303,55 @@ if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) 
       });
   });
 })();
+
+// Christmas at your office: a small card that slides in from 15 Nov to 25 Dec.
+// Once per visit; closing it rests it for 5 days; tapping through retires it.
+// Preview any time with ?xmas in the address.
+(function () {
+  var now = Date.now(), force = /[?&]xmas\b/.test(location.search);
+  var on = now >= new Date(2026, 10, 15).getTime() && now < new Date(2026, 11, 26).getTime();
+  if (!force && (!on || /contact\.html$/.test(location.pathname))) return;
+  function get(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }
+  function set(k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }
+  var rest = +get('xmas-rest') || 0;
+  if (!force && (get('xmas-seen', true) || get('xmas-done') || now < rest)) return;
+
+  var shown = false;
+  function show() {
+    if (shown) return; shown = true;
+    window.removeEventListener('scroll', onScroll);
+    set('xmas-seen', '1', true);
+    var c = document.createElement('aside');
+    c.className = 'xmas'; c.setAttribute('aria-labelledby', 'xmas-title');
+    c.innerHTML =
+      '<span class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' +
+      '<button class="xmas-close" type="button" aria-label="Close">&times;</button>' +
+      '<p class="eyebrow">Christmas at your office</p>' +
+      '<h2 id="xmas-title">Let us be your Christmas elves.</h2>' +
+      '<p>Decor, Santa, games and an MC, on your floor, online or both. You pick the date. We take care of it all.</p>' +
+      '<div class="xmas-row"><a class="btn btn--solid" href="contact.html?interest=christmas">Plan our Christmas</a>' +
+      '<a class="xmas-more" href="journal-christmas-at-the-office-we-take-care-of-it.html">How it works</a></div>';
+    document.body.appendChild(c);
+    requestAnimationFrame(function () { c.classList.add('in'); });
+    c.querySelector('.xmas-close').addEventListener('click', function () {
+      set('xmas-rest', String(Date.now() + 5 * 864e5));
+      c.classList.remove('in'); setTimeout(c.remove.bind(c), 400);
+    });
+    c.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set('xmas-done', '1'); }); });
+  }
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0 && scrollY / h > 0.35) show();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(show, force ? 600 : 9000);
+})();
+
+// Arriving from the Christmas card: start the enquiry for them
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f || !/[?&]interest=christmas\b/.test(location.search)) return;
+  var m = f.querySelector('[name=message]'), s = f.querySelector('[name=interest]');
+  if (s) s.value = 'Employee engagement (year-round)';
+  if (m && !m.value) m.value = 'We\'d like to plan Christmas at our office. Our date: \nRoughly how many people: \nIn person, online or both: ';
+})();

@@ -73,16 +73,39 @@ if ('IntersectionObserver' in window && !reduce) {
   document.querySelectorAll('.journey').forEach(function (j) { j.classList.add('in'); });
 }
 
-// Colour burst wherever you click: we stay black & white, you bring the colour
+// Colour burst wherever you click: we stay black & white, you bring the colour.
+// Around Diwali (to 15 Nov) the burst becomes a little cracker: a flash, gold sparks, a crackle.
+var DIWALI = Date.now() < new Date(2026, 10, 16).getTime();
+function bit(cls, x, y, bg, dx, dy, extra) {
+  var d = document.createElement('span');
+  d.className = cls; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.background = bg;
+  d.style.setProperty('--x', dx + 'px'); d.style.setProperty('--y', dy + 'px');
+  if (extra) extra(d);
+  document.body.appendChild(d);
+  setTimeout(d.remove.bind(d), 1300);
+}
 if (!reduce) document.addEventListener('pointerdown', function (e) {
-  for (var k = 0; k < 10; k++) {
-    var d = document.createElement('span'), a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 50;
-    d.className = 'burst';
-    d.style.left = (e.clientX - 5) + 'px'; d.style.top = (e.clientY - 5) + 'px';
-    d.style.background = COLORS[k % COLORS.length];
-    d.style.setProperty('--x', Math.cos(a) * r + 'px'); d.style.setProperty('--y', Math.sin(a) * r + 'px');
-    document.body.appendChild(d);
-    setTimeout(d.remove.bind(d), 800);
+  var x = e.clientX, y = e.clientY, k, a, r;
+  if (!DIWALI) {
+    for (k = 0; k < 10; k++) {
+      a = Math.random() * Math.PI * 2; r = 30 + Math.random() * 50;
+      bit('burst', x - 5, y - 5, COLORS[k % COLORS.length], Math.cos(a) * r, Math.sin(a) * r);
+    }
+    return;
+  }
+  var GOLD = ['#ffd400', '#ffb000', '#ff7a00', '#ffd400', '#ff3d7f'];
+  bit('flash', x - 14, y - 14, '#ffd400', 0, 0);
+  for (k = 0; k < 14; k++) {
+    a = k / 14 * Math.PI * 2 + Math.random() * 0.3; r = 45 + Math.random() * 40;
+    bit('spark', x - 1, y - 6, GOLD[k % GOLD.length], Math.cos(a) * r, Math.sin(a) * r + 12, function (d) {
+      d.style.setProperty('--r', (a * 180 / Math.PI + 90) + 'deg');
+    });
+  }
+  for (k = 0; k < 6; k++) {
+    a = Math.random() * Math.PI * 2; r = 50 + Math.random() * 40;
+    bit('crackle', x + Math.cos(a) * r - 2, y + Math.sin(a) * r - 2, COLORS[k % COLORS.length], 0, 0, function (d) {
+      d.style.animationDelay = (380 + Math.random() * 300) + 'ms';
+    });
   }
 });
 

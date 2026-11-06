@@ -211,6 +211,14 @@ p { margin: 0 0 1em; }
 /* Colour burst on click: we are black & white, you bring the colour */
 .burst { position: fixed; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; z-index: 99; animation: burst .8s ease-out forwards; }
 @keyframes burst { to { transform: translate(var(--x), var(--y)) scale(.2); opacity: 0; } }
+/* Diwali cracker version of the burst (main.js switches it on for the season) */
+.flash, .spark, .crackle { position: fixed; pointer-events: none; z-index: 99; }
+.flash { width: 28px; height: 28px; border-radius: 50%; opacity: 0; animation: flash .35s ease-out; }
+.spark { width: 3px; height: 14px; border-radius: 2px; transform: rotate(var(--r)); animation: spark .9s cubic-bezier(.15,.7,.3,1) forwards; }
+.crackle { width: 4px; height: 4px; border-radius: 50%; opacity: 0; animation: crackle .4s ease-out forwards; }
+@keyframes flash { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes spark { 0% { transform: translate(0, 0) rotate(var(--r)) scaleY(.4); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scaleY(.2); opacity: 0; } }
+@keyframes crackle { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1.4); } 100% { opacity: 0; transform: scale(.6); } }
 
 /* Team cursor: the squad of dots that follows the pointer (see main.js) */
 .squad { position: fixed; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 98; opacity: 0; transition: opacity .3s; will-change: transform; }

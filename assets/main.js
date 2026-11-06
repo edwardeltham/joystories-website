@@ -355,3 +355,9 @@ if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) 
   if (s) s.value = 'Employee engagement (year-round)';
   if (m && !m.value) m.value = 'We\'d like to plan Christmas at our office. Our date: \nRoughly how many people: \nIn person, online or both: ';
 })();
+
+// Photos stay black & white until hovered; on touch screens, a tap brings the colour in (tap again to fade it out).
+document.addEventListener('click', function (e) {
+  var img = e.target.closest && e.target.closest('img.photo');
+  if (img && !img.closest('a')) img.classList.toggle('lit');
+});
